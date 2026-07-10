@@ -1,0 +1,13 @@
+{
+  "sections": [
+    {
+      "id": "aperitif",
+      "course": { "en": "Aperitif", "es": "Aperitivo" },
+      "title": { "en": "Placeholder", "es": "Provisional" },
+      "lede": { "en": "Content is being written.", "es": "El contenido está en redacción." },
+      "blocks": [
+        { "type": "p", "en": "Placeholder paragraph.", "es": "Párrafo provisional.", "cites": [] }
+      ]
+    }
+  ]
+}
