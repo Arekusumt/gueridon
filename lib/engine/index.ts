@@ -8,6 +8,10 @@ export {
   recommendPrices,
   snapToPsychological,
 } from "./pricing";
-export { auditCompliance, EU_ALLERGENS } from "./compliance";
+export {
+  ALLERGEN_DECLARATION_HINTS,
+  auditCompliance,
+  EU_ALLERGENS,
+} from "./compliance";
 export { DEFAULT_ELASTICITY, simulatePriceChange } from "./elasticity";
 export { menuScore } from "./scoring";

@@ -26,7 +26,7 @@ export const EU_ALLERGENS: ReadonlyArray<{ id: string; en: string; es: string }>
   { id: "molluscs", en: "Molluscs", es: "Moluscos" },
 ];
 
-const ALLERGEN_DECLARATION_HINTS =
+export const ALLERGEN_DECLARATION_HINTS =
   /al[eé]rgen|allergen|allergy|intoleran|1169\/2011/i;
 
 /** Drink promotions banned in Catalonia (Llei 20/1985) & risky elsewhere. */
