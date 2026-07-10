@@ -4,6 +4,7 @@ Hard cap for the night: 5.00 USD (Anthropic API testing only; no fal.ai, no doma
 
 | Time | Concept | Cost (USD) |
 |---|---|---|
-| — | No Anthropic API key found on this machine → pipeline tested against the fixture backend; zero API spend | 0.00 |
+| 03:00 | No Anthropic API key found on this machine → pipeline built with deterministic fixture paths; all 36 unit tests + 4 E2E tests run with zero API calls | 0.00 |
+| 11:45 | Night closed: no fal.ai, no domains, no paid services, no API spend | 0.00 |
 
-**Total: 0.00 USD**
+**Total: 0.00 USD** (hard cap was 5.00)

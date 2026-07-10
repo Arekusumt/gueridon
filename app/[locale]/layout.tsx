@@ -10,17 +10,21 @@ const marcellus = Marcellus({
   variable: "--font-marcellus",
   display: "swap",
 });
+// Only the display face is preloaded: it renders the LCP hero. Body and mono
+// swap in a beat later over metric-compatible fallbacks (no CLS, faster LCP).
 const garamond = EB_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-garamond",
   display: "swap",
+  preload: false,
 });
 const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-plex-mono",
   display: "swap",
+  preload: false,
 });
 
 export function generateStaticParams() {

@@ -51,11 +51,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <div className="cover-frame flex-1 flex flex-col items-center justify-between text-center px-6 py-10 relative">
           <div className="w-full flex items-center justify-between font-mono text-[0.65rem] tracking-[0.3em] uppercase text-gilt">
             <span>Est. MMXXVI</span>
-            <Link
-              href={`/${other}`}
-              className="hover:text-paper transition-colors"
-              aria-label={other === "es" ? "Versión en español" : "English version"}
-            >
+            <Link href={`/${other}`} className="hover:text-paper transition-colors">
               {locale === "en" ? "EN · es" : "en · ES"}
             </Link>
           </div>
@@ -72,8 +68,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <a href="#essay" className="block hover:text-gilt-bright transition-colors">
                 <MenuLine label={t.nav.essay} value="I" />
               </a>
-              <Link href={`/${locale}/analyze`} className="block hover:text-gilt-bright transition-colors">
-                <MenuLine label={t.nav.analyze} value="II" />
+              {/* The house recommendation: the one line a menu marks with a star. */}
+              <Link
+                href={`/${locale}/analyze`}
+                className="block text-gilt-bright hover:text-paper transition-colors"
+              >
+                <MenuLine
+                  label={
+                    <>
+                      {t.nav.analyze} <span aria-hidden="true">✦</span>
+                    </>
+                  }
+                  value="II"
+                />
               </Link>
               <a href="#receipts" className="block hover:text-gilt-bright transition-colors">
                 <MenuLine label={t.nav.receipts} value="III" />
@@ -175,6 +182,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           >
             {t.nav.analyze} →
           </Link>
+          <p className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-paper/60 mt-4">
+            {t.ctaRisk}
+          </p>
         </div>
       </Reveal>
 
@@ -206,13 +216,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                       rel="noopener noreferrer"
                       className="underline decoration-gilt/50 hover:decoration-gilt"
                     >
-                      {b.citable_stat ?? "→"}
+                      {b.citable_stat && b.citable_stat.length <= 28 ? b.citable_stat : "→"}
                     </a>
                   }
                   sub={
                     <>
                       <cite className="not-italic italic">{b.title}</cite>, {b.publication}.{" "}
                       {b.finding}
+                      {b.citable_stat && b.citable_stat.length > 28 ? ` — ${b.citable_stat}` : null}
                     </>
                   }
                 />
@@ -230,7 +241,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             {t.footer.built} ·{" "}
             <a
               href="https://github.com/Arekusumt/gueridon"
-              className="text-gilt-bright hover:text-paper transition-colors"
+              className="text-gilt-bright underline decoration-gilt/60 hover:text-paper transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -239,7 +250,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             ·{" "}
             <a
               href="https://gradiangrowth.com"
-              className="text-gilt-bright hover:text-paper transition-colors"
+              className="text-gilt-bright underline decoration-gilt/60 hover:text-paper transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -247,7 +258,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </a>
           </p>
           <p>{t.footer.demoCredit}</p>
-          <p className="font-mono text-xs tracking-wider text-paper/50">{t.footer.license}</p>
+          <p className="font-mono text-xs tracking-wider text-paper/75">{t.footer.license}</p>
         </div>
       </footer>
     </main>

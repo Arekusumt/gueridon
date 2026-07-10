@@ -72,7 +72,11 @@ export function OmnesWidget({ locale }: { locale: Locale }) {
               {verdict(report?.bands.pass ?? null)}
             </span>
           </div>
-          <p className="text-xs text-ink-soft/80 font-mono leading-relaxed pt-2">{t.hint}</p>
+          <p className="text-xs text-ink-soft/80 font-mono leading-relaxed pt-2">
+            <a href={`/${locale}/analyze`} className="underline decoration-gilt/60 hover:text-cover">
+              {t.hint}
+            </a>
+          </p>
         </div>
       </div>
     </figure>

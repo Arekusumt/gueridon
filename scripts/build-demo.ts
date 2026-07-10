@@ -68,8 +68,9 @@ async function build(locale: "en" | "es") {
 
   const estimated = await estimateStage(items, fixture);
   const comp = competitorStage(estimated, input);
-  // The venue publishes allergen guidance on its digital menu (see overlay
-  // comment + REPORT.md verification note), so this is not an open finding.
+  // Allergen declaration is NOT assessable from the photographed cartas (they
+  // are partial crops), so the demo neutralises this check rather than publish
+  // an unverifiable claim about a real venue. Real analyses assess it normally.
   const eng = engineStages(estimated, input, comp.benchmarks, true);
 
   const doctor = deterministicDoctor(estimated);

@@ -13,6 +13,7 @@ export const UI = {
     index: "La carte",
     analyzeCta: "Put your menu on the pass",
     analyzeCtaSub: "Upload your menu. Get the matrix, the price moves and the fixes — with the reasoning shown.",
+    ctaRisk: "Free · no sign-up · try it on a real pub's carta first",
     nav: { essay: "The science", analyze: "The analyzer", receipts: "The receipts" },
     receipts: { title: "The receipts", lede: "Every claim above, with its source. Confidence noted where the literature is thin." },
     analyzer: {
@@ -125,6 +126,7 @@ export const UI = {
     index: "La carta",
     analyzeCta: "Pon tu carta en el pase",
     analyzeCtaSub: "Sube tu carta. Te damos la matriz, los movimientos de precio y los arreglos — con el porqué a la vista.",
+    ctaRisk: "Gratis · sin registro · pruébalo antes con la carta real de un pub",
     nav: { essay: "La ciencia", analyze: "El analizador", receipts: "La cuenta" },
     receipts: { title: "La cuenta", lede: "Cada afirmación de arriba, con su fuente. Donde la literatura flojea, lo decimos." },
     analyzer: {

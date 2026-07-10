@@ -69,23 +69,28 @@ export function AnalyzerApp({ locale }: { locale: Locale }) {
     setPhase("running");
     setError(null);
     setEvents([]);
-    const data = (
-      locale === "es"
-        ? await import("@/data/demo/waterfront-analysis.es.json")
-        : await import("@/data/demo/waterfront-analysis.en.json")
-    ).default as unknown as AnalysisResult;
-    // Honest replay: precomputed result, staged for the rail.
-    const script: PipelineEvent[] = STAGES.flatMap((stage): PipelineEvent[] => [
-      { stage, status: "start" },
-      { stage, status: "done", detail: undefined, ms: undefined },
-    ]);
-    for (const ev of script) {
-      setEvents((prev) => [...prev, ev]);
-      await new Promise((r) => setTimeout(r, ev.status === "done" ? 260 : 90));
+    try {
+      const data = (
+        locale === "es"
+          ? await import("@/data/demo/waterfront-analysis.es.json")
+          : await import("@/data/demo/waterfront-analysis.en.json")
+      ).default as unknown as AnalysisResult;
+      // Honest replay: precomputed result, staged for the rail.
+      const script: PipelineEvent[] = STAGES.flatMap((stage): PipelineEvent[] => [
+        { stage, status: "start" },
+        { stage, status: "done", detail: undefined, ms: undefined },
+      ]);
+      for (const ev of script) {
+        setEvents((prev) => [...prev, ev]);
+        await new Promise((r) => setTimeout(r, ev.status === "done" ? 260 : 90));
+      }
+      setResult(data);
+      setPhase("done");
+    } catch {
+      setError(t.empty);
+      setPhase("form");
     }
-    setResult(data);
-    setPhase("done");
-  }, [locale]);
+  }, [locale, t.empty]);
 
   const run = useCallback(async () => {
     setPhase("running");
@@ -189,9 +194,9 @@ export function AnalyzerApp({ locale }: { locale: Locale }) {
         <div className="mt-6 border-t border-ink/15 pt-5">
           <button
             onClick={runDemo}
-            className="font-mono text-xs tracking-[0.2em] uppercase border border-cover text-cover px-5 py-3 hover:bg-cover hover:text-paper transition-colors"
+            className="font-mono text-xs tracking-[0.2em] uppercase bg-cover text-paper px-5 py-3 hover:bg-cover-deep transition-colors"
           >
-            {t.demoBtn}
+            {t.demoBtn} ✦
           </button>
           <p className="text-xs text-ink-soft mt-2 max-w-sm">{t.demoNote}</p>
         </div>

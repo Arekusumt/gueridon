@@ -17,7 +17,7 @@ import type {
   PriceReason,
   PriceRecommendation,
 } from "./types";
-import { clamp, round2 } from "./utils";
+import { round2 } from "./utils";
 
 /** Largest single-step increase we will ever recommend. */
 const MAX_RAISE_PCT = 0.08;

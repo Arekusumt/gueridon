@@ -9,7 +9,6 @@ import {
   ALLERGEN_DECLARATION_HINTS,
   auditCompliance,
   buildMatrix,
-  menuScore,
   omnesReport,
   recommendPrices,
 } from "@/lib/engine";
